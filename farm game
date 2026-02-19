@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Granja NutriAventura</title>
+<style>
+body{
+  font-family: Arial, sans-serif;
+  text-align:center;
+  background:#e8f5e9;
+}
+.screen{display:none;}
+.active{display:block;}
+
+button{
+  padding:10px 20px;
+  margin:10px;
+  border:none;
+  border-radius:10px;
+  background:#66bb6a;
+  color:white;
+  cursor:pointer;
+}
+
+.zone{
+  display:inline-block;
+  padding:20px;
+  margin:10px;
+  background:#fff;
+  border-radius:15px;
+  cursor:pointer;
+}
+
+#drop{
+  width:200px;
+  height:150px;
+  border:2px dashed #333;
+  margin:auto;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🌱 Granja NutriAventura</h1>
+<p>Puntos: <span id="points">0</span> ⭐</p>
+
+<!-- INICIO -->
+<div id="inicio" class="screen active">
+  <h2>Bienvenido granjero 👩‍🌾</h2>
+  <button onclick="ir('mapa')">Jugar</button>
+</div>
+
+<!-- MAPA -->
+<div id="mapa" class="screen">
+  <h2>🌎 Explora la granja</h2>
+
+  <div class="zone" onclick="ir('gallinero')">🐔 Gallinero</div>
+  <div class="zone" onclick="ir('corral')">🐄 Corral</div>
+  <div class="zone" onclick="ir('lago')">🐟 Lago</div>
+  <div class="zone" onclick="ir('huerto')">🌽 Huerto</div>
+  <div class="zone" onclick="ir('final')">🧺 Canasta</div>
+</div>
+
+<!-- GALLINERO -->
+<div id="gallinero" class="screen">
+  <h2>🐔 Atrapa la proteína</h2>
+  <button onclick="sumar()">🥚 Huevo</button>
+  <p id="msg1"></p>
+  <button onclick="ir('mapa')">Volver</button>
+</div>
+
+<!-- CORRAL -->
+<div id="corral" class="screen">
+  <h2>🐄 ¿Qué es la leche?</h2>
+  <button onclick="respuesta(true)">Proteína</button>
+  <button onclick="respuesta(false)">Carbohidrato</button>
+  <p id="msg2"></p>
+  <button onclick="ir('mapa')">Volver</button>
+</div>
+
+<!-- LAGO -->
+<div id="lago" class="screen">
+  <h2>🐟 Pesca saludable</h2>
+  <button onclick="pescar()">Pescar</button>
+  <p id="msg3"></p>
+  <button onclick="ir('mapa')">Volver</button>
+</div>
+
+<!-- HUERTO -->
+<div id="huerto" class="screen">
+  <h2>🌽 Arrastra al lugar correcto</h2>
+
+  <div draggable="true" ondragstart="drag(event)" id="manzana">🍎</div>
+
+  <div id="drop" ondrop="drop(event)" ondragover="allowDrop(event)">
+    Suelta aquí
+  </div>
+
+  <p id="msg4"></p>
+  <button onclick="ir('mapa')">Volver</button>
+</div>
+
+<!-- FINAL -->
+<div id="final" class="screen">
+  <h2>🧺 Arma tu canasta</h2>
+  <button onclick="ganar()">Terminar</button>
+  <p id="msg5"></p>
+</div>
+
+<script>
+let puntos = 0;
+
+function ir(pantalla){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(pantalla).classList.add('active');
+}
+
+function actualizar(){
+  document.getElementById("points").innerText = puntos;
+}
+
+function sumar(){
+  puntos++;
+  actualizar();
+  document.getElementById("msg1").innerText = "¡Proteína! 💪";
+}
+
+function respuesta(correcto){
+  if(correcto){
+    puntos++;
+    actualizar();
+    document.getElementById("msg2").innerText = "¡Bien! Proteína 🥛";
+  }else{
+    document.getElementById("msg2").innerText = "Ups, intenta otra vez";
+  }
+}
+
+function pescar(){
+  puntos++;
+  actualizar();
+  document.getElementById("msg3").innerText = "¡Pescaste! Grasas buenas 🧠";
+}
+
+function allowDrop(ev){
+  ev.preventDefault();
+}
+
+function drag(ev){
+  ev.dataTransfer.setData("text", ev.target.id);
+}
+
+function drop(ev){
+  ev.preventDefault();
+  puntos++;
+  actualizar();
+  document.getElementById("msg4").innerText = "¡Carbohidrato! 🍎";
+}
+
+function ganar(){
+  document.getElementById("msg5").innerText =
+  "🎉 ¡Eres un granjero saludable! Puntos: " + puntos;
+}
+</script>
+
+</body>
+</html>
